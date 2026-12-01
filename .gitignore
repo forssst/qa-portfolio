@@ -1,0 +1,6 @@
+.venv/
+CLAUDE.md
+.env
+__pycache__/
+.pytest_cache/
+test-results/
