@@ -46,3 +46,15 @@ def test_login_fails_with_invalid_credentials(
 
     expect(page).not_to_have_url(re.compile(r"/inventory\.html$"))
     expect(login_page.error_message).to_have_text(expected_error)
+
+
+def test_logout_returns_user_to_login_page(page: Page):
+    login_page = LoginPage(page)
+    inventory_page = InventoryPage(page)
+    login_page.open()
+    login_page.login(username="standard_user", password="secret_sauce")
+
+    inventory_page.logout()
+
+    expect(page).to_have_url("/")
+    expect(login_page.username_input).to_be_visible()
