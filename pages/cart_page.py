@@ -12,6 +12,10 @@ class CartPage:
     def open(self):
         self.page.goto("/cart.html")
 
-    def check_product_in_cart(self, product_name: str):
+    def get_product_name(self, product_name: str):
         product = self.inventory_item_name.filter(has_text=product_name)
         return product
+
+    def remove_product(self, product_name: str):
+        product = self.inventory_item.filter(has_text=product_name)
+        product.get_by_role("button", name="Remove").click()
