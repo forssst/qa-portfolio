@@ -31,3 +31,22 @@ def test_checkout_fails_with_missing_data(
 
     expect(checkout_info_page.error_box).to_have_text(expected_error)
     expect(page).to_have_url("/checkout-step-one.html")
+
+
+def test_user_can_complete_checkout(page: Page, checkout_info_page):
+    checkout_overview_page = CheckoutOverviewPage(page)
+    checkout_complete_page = CheckoutCompletePage(page)
+    first_name = "John"
+    last_name = "Doe"
+    postal_code = "65-001"
+
+    checkout_info_page.insert_values(first_name, last_name, postal_code)
+    checkout_info_page.continue_checkout()
+
+    expect(page).to_have_url("/checkout-step-two.html")
+
+    checkout_overview_page.finish_checkout()
+    expect(page).to_have_url("/checkout-complete.html")
+    expect(checkout_complete_page.complete_header).to_have_text(
+        "Thank you for your order!"
+    )
