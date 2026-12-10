@@ -33,7 +33,7 @@ def test_checkout_fails_with_missing_data(
     expect(page).to_have_url("/checkout-step-one.html")
 
 
-def test_user_can_complete_checkout(page: Page, checkout_info_page):
+def test_user_can_complete_checkout(page: Page, checkout_info_page, product_name):
     checkout_overview_page = CheckoutOverviewPage(page)
     checkout_complete_page = CheckoutCompletePage(page)
     first_name = "John"
@@ -44,6 +44,9 @@ def test_user_can_complete_checkout(page: Page, checkout_info_page):
     checkout_info_page.continue_checkout()
 
     expect(page).to_have_url("/checkout-step-two.html")
+
+    product = checkout_overview_page.get_product_name(product_name)
+    expect(product).to_be_visible()
 
     checkout_overview_page.finish_checkout()
     expect(page).to_have_url("/checkout-complete.html")
